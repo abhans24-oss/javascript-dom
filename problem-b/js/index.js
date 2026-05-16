@@ -2,16 +2,20 @@
 
 /* Define a function `addFour()` that takes a single argument 
    and returns a value 4 greater than the input.*/
-
+function addFour(num) {
+    return num + 4;
+}
    
 /* Create and log a variable `twelve` that is the result of passing 8 to your
    addFour() function. */
-
+let twelve = addFour(8);
+console.log(twelve);
    
 /* Create and log a variable `twelveString` that is the result of passing "8" 
    (a string) to your addFour() function. Consider what this tells you about how
   the function should be explained (e.g., in a comment). */
-
+let twelveString = addFour("8");
+console.log(twelveString);
   
 
 /* Define a function `compoundInterest()` that takes three parameters: 
@@ -25,7 +29,9 @@
    You can call the method and log the result to check your work. Compare to
      http://www.mathwarehouse.com/calculators/continuous-compound-interest-calculator.php
 */
-
+function compoundInterest(principal, rate, years) {
+    return principal * Math.pow(Math.E, rate * years);
+}
 
 
 /* Define a function `fizzBuzz()` that takes in a single number as an argument.
@@ -35,7 +41,21 @@
    number. For numbers which are multiples of both three and five, the array 
    should contain "FizzBuzz" instead of the number.
    The returned array should be empty for arguments less than 1. */
-
+function fizzBuzz(num) {
+    let buzzyList = [];
+    for (let count = 1; count <= num; count++) {
+        if (count % 15 === 0) {
+            buzzyList.push("FizzBuzz");
+        } else if (count % 3 === 0) {
+            buzzyList.push("Fizz");
+        } else if (count % 5 === 0) {
+            buzzyList.push("Buzz");
+        } else {
+            buzzyList.push(count);
+        }
+    }
+    return buzzyList;
+}
    
 
 /* Define a function `getLetterFrequencies()` that takes in a single string as 
@@ -47,7 +67,18 @@
    each letter, increase the value associated with that key by one. Watch out 
    for if the letter is not in the Object yet!
    You can test this method with a word like "Mississippi". */
-
+function getLetterFrequencies(str) {
+    let letterBucket = {};
+    for (let spot = 0; spot < str.length; spot++) {
+        let currentLetter = str[spot];
+        if (letterBucket[currentLetter] === undefined) {
+            letterBucket[currentLetter] = 1;
+        } else {
+            letterBucket[currentLetter]++;
+        }
+    }
+    return letterBucket;
+}
    
 
 /* Create a variable `deck` that represents a deck of modern playing cards
@@ -61,7 +92,13 @@
     the `deck` array! 
     
     You can log out the `deck` to check your work! */
-
+let deck = [];
+let suitOptions = ["hearts", "diamonds", "clubs", "spades"];
+for (let suitIndex = 0; suitIndex < suitOptions.length; suitIndex++) {
+    for (let cardRank = 2; cardRank <= 14; cardRank++) {
+        deck.push({ suit: suitOptions[suitIndex], rank: cardRank });
+    }
+}
     
 
 //You can test the below functions by creating e.g., a `pokerHand` array that 
@@ -71,19 +108,42 @@
    objects (e.g., a Poker hand) and returns whether or not the Queen of Hearts
    is in that array.
    Hint: use a loop to check each card. */
-
+function containsQueenOfHearts(hand) {
+    for (let cardIndex = 0; cardIndex < hand.length; cardIndex++) {
+        if (hand[cardIndex].suit === "hearts" && hand[cardIndex].rank === 12) {
+            return true;
+        }
+    }
+    return false;
+}
    
 
 /* Define a function `getHighCard()` that takes in an array of "card" objects
   and returns the card object with the highest value. The "high card" is the one
   with the highest rank. Cards of different suits but the same rank are 
   considered to have the same value, and either is a valid result */
-
+function getHighCard(hand) {
+    let topCard = hand[0];
+    for (let cardIndex = 1; cardIndex < hand.length; cardIndex++) {
+        if (hand[cardIndex].rank > topCard.rank) {
+            topCard = hand[cardIndex];
+        }
+    }
+    return topCard;
+}
   
 
 /* Define a function `isFlush()` that takes in an array of "card" objects and
    returns whether or not the cards all have the same _suit_. */
-
+function isFlush(hand) {
+    let chosenSuit = hand[0].suit;
+    for (let cardIndex = 1; cardIndex < hand.length; cardIndex++) {
+        if (hand[cardIndex].suit !== chosenSuit) {
+            return false;
+        }
+    }
+    return true;
+}
    
 
 /* Extra challenge: define a function `hasPair()` that takes in an array of 
@@ -91,7 +151,16 @@
    cards with the same _rank_) in the array.
    Double challenge: return the rank of the pair of cards with the highest rank 
    (e.g., if the hand contains more than one pair!) */
-
+function hasPair(hand) {
+    for (let cardIndex = 0; cardIndex < hand.length; cardIndex++) {
+        for (let nextCard = cardIndex + 1; nextCard < hand.length; nextCard++) {
+            if (hand[cardIndex].rank === hand[nextCard].rank) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
 
 
 //Make functions and variables available to tester. DO NOT MODIFY THIS.
