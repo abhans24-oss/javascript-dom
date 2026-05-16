@@ -151,16 +151,6 @@ function isFlush(hand) {
    cards with the same _rank_) in the array.
    Double challenge: return the rank of the pair of cards with the highest rank 
    (e.g., if the hand contains more than one pair!) */
-function hasPair(hand) {
-    for (let cardIndex = 0; cardIndex < hand.length; cardIndex++) {
-        for (let nextCard = cardIndex + 1; nextCard < hand.length; nextCard++) {
-            if (hand[cardIndex].rank === hand[nextCard].rank) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
 
 
 //Make functions and variables available to tester. DO NOT MODIFY THIS.
