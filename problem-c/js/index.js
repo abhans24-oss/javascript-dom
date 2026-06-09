@@ -151,4 +151,3 @@ console.log(lostWithFumbles);
 //represents the average number of points UW scored _over_ their opponent
 //(this value would be negative for games they lost). Use the `reduce()`
 //method with an anonymous callback function.
-
